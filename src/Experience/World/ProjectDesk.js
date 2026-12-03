@@ -324,17 +324,15 @@ export class ProjectDesk {
   approach(duration) {
     const camera = this.camera.instance;
     const {width, height} = this.experience.sizes;
-    const singlePage = width <= 600 && camera.aspect < 0.85;
-    this.sideButton.hidden = !singlePage;
-    this.sideButton.textContent = this.leftPage ? "看右页" : "看左页";
+    this.sideButton.hidden = true;
     const sideRail = matchMedia("(max-height: 500px) and (min-aspect-ratio: 3/2)").matches;
     const controls = this.nav.getBoundingClientRect();
     const bottomSpace = sideRail ? 10 : height - controls.top + 8;
-    const heightInView = (singlePage ? 4.02 : 4.45) * height / Math.max(1, height - bottomSpace - 12);
-    const widthInView = singlePage ? 3.06 : 7.2;
+    const heightInView = 4.45 * height / Math.max(1, height - bottomSpace - 12);
+    const widthInView = width <= 700 && camera.aspect < 0.85 ? 5.9 : width <= 1100 ? 6.4 : 7.2;
     const worldHeight = Math.max(heightInView, widthInView / camera.aspect);
     const distance = worldHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
-    const offset = singlePage ? (this.leftPage ? -1 : 1) * paperWidth / 2 : -0.42;
+    const offset = 0;
     const end = this.group.localToWorld(new THREE.Vector3(offset, paperSurface, 0));
     end.y += distance;
     end.z += worldHeight * (bottomSpace - 12) / (2 * height);
