@@ -25,6 +25,7 @@ export class ProjectDesk {
     experience.scene.add(this.group);
     this.index = 0;
     this.phase = "room";
+    this.zoomRatio = 1;
     this.pageRay = new THREE.Raycaster();
     this.shadowEdge=uniform(0);
     this.shadowWeight=uniform(0);
@@ -337,20 +338,31 @@ export class ProjectDesk {
     end.y += distance;
     end.z += worldHeight * (bottomSpace - 12) / (2 * height);
     const faceDown=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
-    this.moveCamera(end,faceDown,duration,()=>{this.phase="reading";});
+    this.moveCamera(end,faceDown,duration,()=>{
+      this.phase="reading";
+      this.readingBasePosition=camera.position.clone();
+      this.readingBaseQuaternion=camera.quaternion.clone();
+      this.readingFocus=this.group.localToWorld(new THREE.Vector3(0,paperSurface,0));
+      this.applyZoom();
+    });
   }
 
   zoomBy(delta) {
-    this.setZoomFov(this.camera.instance.fov + delta);
+    this.setZoomRatio(this.zoomRatio * Math.exp(delta * 0.002));
   }
 
-  setZoomFov(fov) {
+  setZoomRatio(ratio) {
+    this.zoomRatio=THREE.MathUtils.clamp(ratio,0.55,2.2);
+    this.applyZoom();
+  }
+
+  applyZoom() {
+    if(!this.readingBasePosition || !this.readingFocus) return;
     const camera = this.camera.instance;
-    camera.fov = THREE.MathUtils.clamp(fov, 24, 62);
-    camera.updateProjectionMatrix();
-    // Reframe the spread with the updated field of view so the book stays
-    // centered and both pages remain visible while the reader zooms.
-    this.approach(0);
+    camera.position.copy(this.readingFocus).add(
+      this.readingBasePosition.clone().sub(this.readingFocus).multiplyScalar(this.zoomRatio),
+    );
+    camera.quaternion.copy(this.readingBaseQuaternion);
   }
 
   resize() {
@@ -400,7 +412,7 @@ export class ProjectDesk {
     this.leftPage=false;
     this.savedPosition=this.camera.instance.position.clone();
     this.savedRotation=this.camera.instance.quaternion.clone();
-    this.savedFov=this.camera.instance.fov;
+    this.zoomRatio=1;
     this.returnFocus=document.activeElement===this.openButton?this.openButton:this.canvas;
     this.camera.locked=true;
     this.openButton.hidden=true;
@@ -422,16 +434,7 @@ export class ProjectDesk {
   }
 
   returnToRoom(duration) {
-    gsap.to(this.camera.instance, {
-      fov: this.savedFov,
-      duration,
-      ease: "sine.inOut",
-      overwrite: "auto",
-      onUpdate: () => this.camera.instance.updateProjectionMatrix(),
-    });
     this.moveCamera(this.savedPosition,this.savedRotation,duration,()=>{
-      this.camera.instance.fov=this.savedFov;
-      this.camera.instance.updateProjectionMatrix();
       this.phase="room";
       this.nav.hidden=true;
       this.nav.inert=false;

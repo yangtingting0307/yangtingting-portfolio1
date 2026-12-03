@@ -99,7 +99,7 @@ export class Camera {
       e.preventDefault();
       const projectDesk = this.experience.world?.projectDesk;
       if (projectDesk?.active) {
-        if (projectDesk.phase === "reading") projectDesk.zoomBy(e.deltaY * 0.025);
+        if (projectDesk.phase === "reading") projectDesk.zoomBy(e.deltaY);
         return;
       }
       this.zoomTarget = Math.max(
@@ -112,7 +112,7 @@ export class Camera {
       if (e.touches.length === 2) {
         this._pinchDist0 = this._getPinchDist(e.touches);
         this._pinchZoom0 = this.experience.world?.projectDesk?.active
-          ? this.instance.fov
+          ? this.experience.world.projectDesk.zoomRatio
           : this.zoomTarget;
         this._touchPrevX = null;
         this._touchPrevY = null;
@@ -128,7 +128,7 @@ export class Camera {
         if (e.touches.length === 2 && this._pinchDist0 != null && projectDesk.phase === "reading") {
           e.preventDefault();
           const distanceChange = this._getPinchDist(e.touches) - this._pinchDist0;
-          projectDesk.setZoomFov(this._pinchZoom0 - distanceChange * 0.08);
+          projectDesk.setZoomRatio(this._pinchZoom0 * Math.exp(-distanceChange * 0.003));
         }
         return;
       }
