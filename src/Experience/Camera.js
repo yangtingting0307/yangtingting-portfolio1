@@ -97,7 +97,11 @@ export class Camera {
 
     canvas.addEventListener("wheel", (e) => {
       e.preventDefault();
-      if (this.experience.world?.projectDesk?.active) return;
+      const projectDesk = this.experience.world?.projectDesk;
+      if (projectDesk?.active) {
+        if (projectDesk.phase === "reading") projectDesk.zoomBy(e.deltaY * 0.025);
+        return;
+      }
       this.zoomTarget = Math.max(
         this.zoomMin,
         Math.min(this.zoomMax, this.zoomTarget - e.deltaY * this.zoomSpeed),
@@ -107,7 +111,9 @@ export class Camera {
     canvas.addEventListener("touchstart", (e) => {
       if (e.touches.length === 2) {
         this._pinchDist0 = this._getPinchDist(e.touches);
-        this._pinchZoom0 = this.zoomTarget;
+        this._pinchZoom0 = this.experience.world?.projectDesk?.active
+          ? this.instance.fov
+          : this.zoomTarget;
         this._touchPrevX = null;
         this._touchPrevY = null;
       } else if (e.touches.length === 1) {
@@ -117,7 +123,15 @@ export class Camera {
     }, { passive: true });
 
     canvas.addEventListener("touchmove", (e) => {
-      if (this.experience.world?.projectDesk?.active) return;
+      const projectDesk = this.experience.world?.projectDesk;
+      if (projectDesk?.active) {
+        if (e.touches.length === 2 && this._pinchDist0 != null && projectDesk.phase === "reading") {
+          e.preventDefault();
+          const distanceChange = this._getPinchDist(e.touches) - this._pinchDist0;
+          projectDesk.setZoomFov(this._pinchZoom0 - distanceChange * 0.08);
+        }
+        return;
+      }
       if (e.touches.length === 2 && this._pinchDist0 != null) {
         e.preventDefault();
         const delta = (this._getPinchDist(e.touches) - this._pinchDist0) * 0.05;
