@@ -1,0 +1,96 @@
+[
+  {
+    "title": "桌上的房间",
+    "english": "A room\nof one's own",
+    "kind": "INTERACTIVE SPACE",
+    "ink": "#456457",
+    "imageIndex": 0,
+    "sketch": "house",
+    "subtitle": "把作品集放进一间可以走近的房间。",
+    "body": "从墙上的空相框，到移到右侧的模型小屋，这间房间记录了工作台逐步改造的过程。中央摊开的书是作品入口，靠近、翻页、点开纸张，就能读到每一份项目笔记。\n项目1：ROARINGWILD（咆哮野兽)服装电商视觉\n项目2：gelato pique×「星眠」概念联名 TVC 视频广告\n项目3：gelato pique家居服电商视觉\n项目4：“星眠”原创 IP 角色设计",
+    "links": [],
+    "media": []
+  },
+  {
+    "title": "ROARINGWILD（咆哮野兽)服装电商视觉",
+    "english": "Fashion \ne-commerce",
+    "kind": "构建ROARINGWILD的AI电商视觉工作流",
+    "ink": "#58634a",
+    "imageIndex": 2,
+    "sketch": "pencil",
+    "subtitle": "构建ROARINGWILD的AI电商视觉工作流",
+    "body": "以ROARINGWILD“反沉默、追逐理想”态度为核，用Tom、Aimi两位AI虚拟模特串联生成、换装、展示、场景、物料与短片，构建可复用AI电商视觉工作流。",
+    "links": [],
+    "media": [
+      {
+        "type": "pdf",
+        "src": "uploads/ee2c2073-497e-47f5-9018-e8b9033faf6d.pdf",
+        "alt": "",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "title": "gelato pique×「星眠」概念联名 TVC 视频广告",
+    "english": "AI video \ngeneration",
+    "kind": "Storyboard design",
+    "ink": "#895b65",
+    "imageIndex": 4,
+    "sketch": "leaf",
+    "subtitle": "为下一个作品留一张纸。",
+    "body": "面向年轻女性，为gelato pique×「星眠」创作概念TVC《被守护的夜晚》。以“忙碌到松弛”为线，通过脚本拆分、AI生成、剪辑与音效，完成9:16竖屏广告全流程制作。",
+    "links": [],
+    "media": [
+      {
+        "type": "video",
+        "src": "uploads/351110ea-6eba-4214-bbf8-9e6ce1e81e81.mp4",
+        "alt": "",
+        "caption": ""
+      },
+      {
+        "type": "pdf",
+        "src": "uploads/849661c6-9477-459d-899e-92c7bff68698.pdf",
+        "alt": "",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "title": "gelato pique家居服电商视觉",
+    "english": "AI E-commerce \nVisuals",
+    "kind": "Loungewear",
+    "ink": "#486575",
+    "imageIndex": 3,
+    "sketch": "books",
+    "subtitle": "当 \"家\" 成为办公、疗愈与生活美学展开的复合场域。",
+    "body": "以gelato pique万圣节系列为参考，参与家居服电商视觉制作。负责品牌研究、AI模特建立、图像生成与精修。完成节日场景、商品图及详情页设计，建立含3位AI模特的标准化素材库，供后续复用。",
+    "links": [],
+    "media": [
+      {
+        "type": "pdf",
+        "src": "uploads/bb2465bd-999c-4305-b415-6fddf86688f1.pdf",
+        "alt": "",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "title": "“星眠”原创 IP 角色设计",
+    "english": "Character \ndesign",
+    "kind": "original IP",
+    "ink": "#925437",
+    "imageIndex": 1,
+    "sketch": "table",
+    "subtitle": "IP角色AI视觉设计",
+    "body": "面向治愈系受众，围绕“梦境与守护”创作原创IP「星眠」。从世界观设定出发，将角色特征拆解为AI提示词，完成主角与配角的三视图、表情动作延展，并延伸至故事短片与周边概念设计。",
+    "links": [],
+    "media": [
+      {
+        "type": "pdf",
+        "src": "uploads/7ce937c5-d791-48aa-b259-33b4fce7463d.pdf",
+        "alt": "",
+        "caption": ""
+      }
+    ]
+  }
+]

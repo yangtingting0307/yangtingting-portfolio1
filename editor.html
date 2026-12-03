@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>作品集内容编辑器 · Yangtingting Portfolio</title>
+  <link rel="stylesheet" href="/src/editor.css" />
+</head>
+<body>
+  <header class="editor-header">
+    <a class="brand" href="/">Yangtingting Portfolio</a>
+    <span class="local-badge">本机编辑</span>
+    <div class="header-spacer"></div>
+    <a class="site-link" href="/" target="_blank" rel="noreferrer">打开作品集 ↗</a>
+    <button class="save-button" id="save-button" type="button">保存修改</button>
+  </header>
+  <main class="editor-shell">
+    <aside class="project-sidebar">
+      <div class="sidebar-heading">
+        <div><p class="eyebrow">CONTENT</p><h1>项目内容</h1></div>
+        <button class="add-button" id="add-project" type="button" aria-label="新增项目">＋</button>
+      </div>
+      <p class="sidebar-note">每个项目旁边的上下按钮可调整显示顺序。</p>
+      <nav id="project-list" aria-label="项目列表"></nav>
+      <div class="sidebar-bottom">
+        <a href="/作品集素材/使用说明.md" target="_blank" rel="noreferrer">素材文件夹说明</a>
+      </div>
+    </aside>
+    <section class="editor-content">
+      <div class="content-heading">
+        <div><p class="eyebrow">EDIT PROJECT</p><h2 id="current-title">正在读取…</h2></div>
+        <div class="status" id="status" role="status">正在连接本机编辑服务</div>
+      </div>
+      <div id="editor-form"></div>
+    </section>
+  </main>
+  <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+  <input id="video-input" type="file" accept="video/mp4,video/webm" hidden />
+  <input id="pdf-input" type="file" accept="application/pdf,.pdf" hidden />
+  <script type="module" src="/src/editor.js"></script>
+</body>
+</html>

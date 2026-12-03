@@ -1,0 +1,39 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Original working archives are not needed to build the public website.
+/作品集/
+/作品集素材/
+
+# Unused previous uploads; the files currently referenced by projects.json remain tracked.
+/public/uploads/03945be7-3ac8-4a45-8982-53272b6f4daa.mp4
+/public/uploads/12dc3f6f-f844-42a0-95ce-a3c6ea2cdc91.pdf
+/public/uploads/5f6c4951-7304-4cdb-a35d-9b93c8589aa4.pdf
+/public/uploads/6031bccb-1fe8-4c4f-82d1-8cc3873bb1cc.pdf
+/public/uploads/89311f49-1af3-4ae6-a5dd-f5857d9a707f.pdf
+/public/uploads/8af12a4a-af75-4fa0-a80a-da49d53d4cb8.pdf
+/public/uploads/bfdf275b-d109-4d6d-8c17-3f0054035217.pdf
+/public/uploads/f7d461dc-976b-4777-ac8f-109a0a68a658.pdf
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+!public/audio/**/*.mp3
