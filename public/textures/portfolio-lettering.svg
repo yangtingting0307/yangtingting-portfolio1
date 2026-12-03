@@ -4,7 +4,7 @@
     <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="blur"/><feOffset dy="1" result="offset"/><feComposite in="offset" in2="SourceAlpha" operator="out" result="edge"/><feFlood flood-color="#1b100c" flood-opacity=".7" result="color"/><feComposite in="color" in2="edge" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <g fill="#40281e" stroke="#573422" stroke-width="1.2" paint-order="stroke fill" filter="url(#ink)" font-family="Flowmery, cursive" font-style="italic" text-anchor="middle">
-    <text x="520" y="222" font-size="194">Yangtingting</text>
+    <text x="520" y="222" font-size="174">Yangtingting</text>
     <text x="520" y="514" font-size="244">Portfolio</text>
   </g>
 </svg>
